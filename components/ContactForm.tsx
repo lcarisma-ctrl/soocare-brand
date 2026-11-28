@@ -41,7 +41,7 @@ const ContactSection: React.FC = () => {
                 className="s-btn s-btn--ghost s-btn--lg s-btn--block"
               >
                 <Calendar size={18} aria-hidden="true" />
-                네이버 예약 · 1:1 재활 상담 &amp; 무료 체험
+                네이버 예약 · 무료 상담 체험
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
 

@@ -1183,6 +1183,15 @@
   justify-content: flex-start;
   text-align: left;
   gap: 10px;
+  white-space: normal;
+  height: auto;
+  min-height: 52px;
+  padding: 13px 18px;
+  line-height: 1.35;
+}
+
+.s-cta-stack .s-btn svg {
+  flex: none;
 }
 
 .s-cta-note {
