@@ -303,9 +303,9 @@
           (p.message ? '<div class="msg"><span class="lbl">환자·보호자분께</span>' + esc(p.message) + '</div>' : '') +
         '</div>' +
         '<div class="actions">' +
-          '<button class="pri" data-act="promo">📋 홍보 문구 복사</button>' +
-          ((p.photos && p.photos.length) ? '<button data-act="allphotos">⬇ 사진 원본 저장 (' + p.photos.length + ')</button>' : '') +
-          ((p.photos && p.photos.length > 1) ? '<button data-act="zip">🗂 ZIP으로 받기</button>' : '') +
+          '<button class="pri" data-act="promo">홍보 문구 복사</button>' +
+          ((p.photos && p.photos.length) ? '<button data-act="allphotos">사진 원본 저장 (' + p.photos.length + ')</button>' : '') +
+          ((p.photos && p.photos.length > 1) ? '<button data-act="zip">사진 ZIP으로 받기</button>' : '') +
           '<button class="danger" data-act="del">삭제</button>' +
         '</div>';
       el.querySelectorAll("img[data-full]").forEach(function(img){
