@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b2b">
+<meta name="robots" content="noindex,nofollow">
+<title>선생님 프로필 확인 | 수케어재활센터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#0b1b2b; --blue:#1e6fd9; --blue-soft:#eaf2fd; --green:#13a05a; --green-soft:#e8f7ef;
+    --ink:#101820; --ink-2:#41505f; --ink-3:#7a8896; --line:#e3e8ec; --bg:#f4f6f7; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink); line-height:1.55;
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--blue)}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 18px 60px}
+  header{background:var(--navy); color:#fff; padding:18px 0}
+  header .wrap{display:flex; align-items:center; gap:12px; padding-bottom:0}
+  header h1{font-size:17px; margin:0; letter-spacing:-.02em; font-weight:800}
+  header .sp{flex:1}
+  header button{border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; border-radius:10px;
+    padding:8px 12px; font:inherit; font-size:13px; font-weight:700; cursor:pointer}
+  header button:hover{background:rgba(255,255,255,.1)}
+
+  .gate{max-width:420px; margin:64px auto; background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px 22px 24px;
+    box-shadow:0 20px 50px -30px rgba(11,27,43,.5)}
+  .gate h2{margin:0 0 6px; font-size:20px; letter-spacing:-.02em}
+  .gate p{margin:0 0 18px; font-size:13.5px; color:var(--ink-3)}
+  .gate input{width:100%; font:inherit; font-size:16px; padding:13px 14px; border:1.5px solid var(--line); border-radius:12px; background:#fbfcfc}
+  .gate input:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 4px rgba(30,111,217,.1)}
+  .gate button{width:100%; margin-top:12px; border:none; border-radius:12px; background:var(--blue); color:#fff;
+    font:inherit; font-weight:800; font-size:15.5px; padding:14px; cursor:pointer}
+  .gate .err{color:#d63c26; font-size:13px; margin-top:10px; min-height:18px}
+
+  .toolbar{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:20px 0 6px}
+  .toolbar .count{font-size:14px; font-weight:700; color:var(--ink-2)}
+  .toolbar .count b{color:var(--blue); font-size:17px}
+  .toolbar .btn{border:1px solid var(--line); background:#fff; border-radius:10px; padding:9px 13px; font:inherit; font-size:13.5px;
+    font-weight:700; color:var(--navy); cursor:pointer}
+  .toolbar .btn:hover{background:#f7fafc}
+  .hintbar{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 15px; font-size:13px; color:var(--ink-2); margin-bottom:18px}
+  .hintbar b{color:var(--ink)}
+
+  .grid{display:grid; grid-template-columns:1fr; gap:18px}
+  @media (min-width:900px){ .grid{grid-template-columns:1fr 1fr} }
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    box-shadow:0 1px 2px rgba(11,27,43,.04), 0 18px 40px -30px rgba(11,27,43,.5)}
+  .card-top{display:flex; gap:14px; padding:18px 18px 0}
+  .avatar{width:96px; height:96px; border-radius:18px; overflow:hidden; background:#eef1f3; flex:none; border:1px solid var(--line)}
+  .avatar img{width:100%; height:100%; object-fit:cover; display:block}
+  .card-top .who{flex:1; min-width:0}
+  .card-top h3{margin:2px 0 2px; font-size:19px; letter-spacing:-.02em}
+  .card-top .role{font-size:13.5px; color:var(--blue); font-weight:700}
+  .card-top .tag{margin:8px 0 0; font-size:13.5px; color:var(--ink-2); line-height:1.5}
+  .meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .pill{font-size:11.5px; font-weight:700; color:var(--green); background:var(--green-soft); border-radius:99px; padding:3px 9px}
+  .pill.blue{color:#1657ab; background:var(--blue-soft)}
+  .pill.gray{color:#5c6b7a; background:#f1f4f6}
+
+  .shots{display:flex; gap:8px; padding:14px 18px 0; overflow-x:auto}
+  .shots .s{position:relative; width:78px; height:78px; border-radius:12px; overflow:hidden; flex:none; border:1px solid var(--line); background:#eef1f3}
+  .shots .s img{width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in}
+  .shots .s .n{position:absolute; left:4px; top:4px; background:rgba(11,27,43,.72); color:#fff; font-size:10px; font-weight:800; border-radius:5px; padding:1px 5px}
+
+  .body{padding:14px 18px 0}
+  .kv{display:grid; grid-template-columns:78px 1fr; gap:4px 10px; font-size:13px; color:var(--ink-2); margin-bottom:10px}
+  .kv dt{color:var(--ink-3); font-weight:700; font-size:12.5px}
+  .kv dd{margin:0; word-break:keep-all}
+  .kv dd ul{margin:0; padding-left:16px}
+  .kv dd li{margin:1px 0}
+  .intro{font-size:13.5px; color:var(--ink-2); background:#fafbfb; border:1px solid var(--line); border-radius:12px; padding:12px;
+    white-space:pre-wrap; max-height:150px; overflow:auto; line-height:1.62}
+  .msg{margin-top:10px; font-size:13px; color:#215a3c; background:var(--green-soft); border-radius:12px; padding:11px 12px; white-space:pre-wrap}
+  .msg .lbl{display:block; font-size:11px; font-weight:800; color:var(--green); margin-bottom:3px}
+
+  .actions{display:flex; flex-wrap:wrap; gap:8px; padding:16px 18px 18px}
+  .actions button{border:1.5px solid var(--line); background:#fff; border-radius:11px; padding:10px 13px; font:inherit; font-size:13px;
+    font-weight:700; color:var(--navy); cursor:pointer; display:inline-flex; align-items:center; gap:6px}
+  .actions button:hover{background:#f7fafc}
+  .actions button.pri{background:var(--navy); border-color:var(--navy); color:#fff}
+  .actions button.pri:hover{filter:brightness(1.1)}
+  .actions button.danger{color:#c33; border-color:#f0d6d3}
+  .actions button.danger:hover{background:#fdf3f2}
+  .actions button.ok{background:var(--green-soft); border-color:#c6e9d5; color:#14713f}
+
+  .empty{background:#fff; border:1px dashed #cfd9e2; border-radius:20px; padding:48px 20px; text-align:center; color:var(--ink-3); font-size:14px}
+
+  .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(14px); background:var(--navy); color:#fff;
+    padding:12px 18px; border-radius:12px; font-size:14px; opacity:0; pointer-events:none; transition:all .22s; z-index:60}
+  .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  .modal{position:fixed; inset:0; background:rgba(8,16,24,.86); display:none; align-items:center; justify-content:center; z-index:80; padding:20px}
+  .modal.on{display:flex}
+  .modal img{max-width:100%; max-height:86vh; border-radius:12px; box-shadow:0 30px 60px -20px #000}
+  .modal .x{position:absolute; top:16px; right:18px; background:rgba(255,255,255,.16); border:none; color:#fff; width:40px; height:40px;
+    border-radius:50%; font-size:20px; cursor:pointer}
+  .hide{display:none !important}
+  .foot{font-size:12px; color:#9aa7b3; text-align:center; margin-top:28px; line-height:1.7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand" style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px">
+      <span style="width:9px;height:9px;border-radius:50%;background:#13a05a;display:inline-block"></span> 수케어재활센터
+    </div>
+    <h1>선생님 프로필 확인</h1>
+    <div class="sp"></div>
+    <button id="logoutBtn" class="hide" type="button">잠그기</button>
+  </div>
+</header>
+
+<!-- 잠금 화면 -->
+<div class="wrap" id="gateArea">
+  <div class="gate">
+    <h2>관리자 확인 화면</h2>
+    <p>대표님 전용입니다. 확인 번호를 입력해 주세요.</p>
+    <input type="password" id="passInput" placeholder="확인 번호" autocomplete="current-password" inputmode="text">
+    <button type="button" id="enterBtn">들어가기</button>
+    <div class="err" id="gateErr"></div>
+  </div>
+</div>
+
+<!-- 목록 -->
+<div class="wrap hide" id="listArea">
+  <div class="toolbar">
+    <div class="count">제출 <b id="countNum">0</b>건</div>
+    <button class="btn" type="button" id="refreshBtn">새로고침</button>
+    <button class="btn" type="button" id="copyAllBtn">전체 홍보 문구 복사</button>
+  </div>
+  <div class="hintbar">
+    <b>홍보 문구 복사</b>를 누르면 이름·직책·전문 분야·주요 이력·소개가 정리된 글이 복사됩니다. 블로그나 홈페이지에 그대로 붙여 넣고 다듬어 쓰시면 됩니다.
+    <b>사진 원본 저장</b>은 블로그에 올릴 원본 파일(JPG)입니다.
+  </div>
+  <div class="grid" id="cards"></div>
+  <div class="foot">수케어재활센터 · 선생님 프로필 수집 · 이 화면은 검색에 노출되지 않습니다.</div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><button class="x" type="button" id="modalX">✕</button><img id="modalImg" alt=""></div>
+
+<script>
+(function(){
+  "use strict";
+  var API = (location.hostname.indexOf("sslip.io") >= 0) ? "" : "https://49-247-132-133.sslip.io/teacher";
+  var P = new URLSearchParams(location.search);
+  if (P.get("api")) API = P.get("api").replace(/\/$/,"");
+
+  var KEY = "suCareTeacherPass";
+  var pass = localStorage.getItem(KEY) || "";
+  var data = [];
+  var $ = function(id){ return document.getElementById(id); };
+  function toast(msg, ms){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove("on"); }, ms || 2200);
+  }
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" })[c];
+    });
+  }
+  function fmtSize(b){
+    if (!b) return "";
+    return b > 1048576 ? (b/1048576).toFixed(1) + "MB" : Math.round(b/1024) + "KB";
+  }
+
+  /* ---------- 잠금 ---------- */
+  function enter(){
+    var v = $("passInput").value.trim();
+    if (!v) { $("gateErr").textContent = "확인 번호를 입력해 주세요."; return; }
+    pass = v;
+    load(true);
+  }
+  $("enterBtn").onclick = enter;
+  $("passInput").addEventListener("keydown", function(e){ if (e.key === "Enter") enter(); });
+  $("logoutBtn").onclick = function(){
+    localStorage.removeItem(KEY); pass = ""; $("passInput").value = "";
+    $("listArea").classList.add("hide"); $("gateArea").classList.remove("hide"); $("logoutBtn").classList.add("hide");
+  };
+
+  /* ---------- 목록 ---------- */
+  function load(fromGate){
+    fetch(API + "/api/profiles", { headers: { "X-Passcode": pass } })
+      .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
+      .then(function(res){
+        if (res.s === 401 || (res.j && res.j.error === "passcode")){
+          localStorage.removeItem(KEY);
+          $("gateErr").textContent = "확인 번호가 맞지 않습니다.";
+          $("listArea").classList.add("hide"); $("gateArea").classList.remove("hide");
+          return;
+        }
+        if (!res.j || !res.j.ok){ toast("불러오지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
+        localStorage.setItem(KEY, pass);
+        $("gateArea").classList.add("hide"); $("listArea").classList.remove("hide"); $("logoutBtn").classList.remove("hide");
+        data = res.j.profiles || [];
+        render();
+      })
+      .catch(function(){ toast("서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요."); });
+  }
+  $("refreshBtn").onclick = function(){ load(); toast("새로 불러왔습니다"); };
+
+  function promoText(p){
+    var L = [];
+    L.push("[수케어재활센터] " + p.name + (p.role ? " " + p.role : ""));
+    L.push("");
+    if (p.tagline) L.push("“" + p.tagline + "”");
+    if (p.tagline) L.push("");
+    if (p.specialties && p.specialties.length) L.push("· 전문 분야 | " + p.specialties.join(", "));
+    if (p.licenses) L.push("· 자격·면허 | " + p.licenses.split("\n").map(function(s){ return s.trim(); }).filter(Boolean).join(", "));
+    if (p.education) L.push("· 학력 | " + p.education.split("\n").map(function(s){ return s.trim(); }).filter(Boolean).join(" / "));
+    if (p.years) L.push("· 임상 경력 | " + p.years + "년");
+    if (p.careers && p.careers.length){
+      L.push("· 주요 이력");
+      p.careers.forEach(function(c){
+        var line = "  - " + (c.org || "");
+        if (c.detail) line += (c.org ? " (" + c.detail + ")" : c.detail);
+        L.push(line);
+      });
+    }
+    if (p.intro){ L.push(""); L.push("■ 소개"); L.push(p.intro.trim()); }
+    if (p.message){ L.push(""); L.push("■ 환자·보호자분께"); L.push(p.message.trim()); }
+    L.push("");
+    L.push("일산 백석동 수케어재활센터 · 문의 031-919-8577");
+    return L.join("\n");
+  }
+
+  function copy(text, okMsg){
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMsg || "복사했습니다"); }
+      catch (e) { toast("복사가 막혔습니다. 길게 눌러 복사해 주세요"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg || "복사했습니다"); }, fallback);
+    } else fallback();
+  }
+
+  function download(url, filename){
+    fetch(url, { mode: "cors" })
+      .then(function(r){ if (!r.ok) throw new Error("fail"); return r.blob(); })
+      .then(function(b){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(b); a.download = filename || "photo.jpg";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      })
+      .catch(function(){ window.open(url, "_blank"); });
+  }
+
+  function render(){
+    $("countNum").textContent = data.length;
+    var box = $("cards");
+    if (!data.length){
+      box.innerHTML = '<div class="empty">아직 제출된 프로필이 없습니다.<br>선생님이 링크로 제출하시면 여기에 바로 나타납니다.</div>';
+      return;
+    }
+    box.innerHTML = "";
+    data.forEach(function(p, idx){
+      var el = document.createElement("article");
+      el.className = "card";
+      var main = (p.photos && p.photos[0]) ? (p.photos[0].preview || p.photos[0].orig) : "";
+      var careers = (p.careers || []).map(function(c){
+        var t = c.org || "";
+        if (c.detail) t += (t ? " · " : "") + c.detail;
+        return "<li>" + esc(t) + "</li>";
+      }).join("");
+      el.innerHTML =
+        '<div class="card-top">' +
+          '<div class="avatar">' + (main ? '<img src="' + esc(main) + '" alt="" loading="lazy">' : '') + '</div>' +
+          '<div class="who">' +
+            '<h3>' + esc(p.name) + '</h3>' +
+            '<div class="role">' + esc(p.role) + '</div>' +
+            (p.tagline ? '<p class="tag">' + esc(p.tagline) + '</p>' : '') +
+            '<div class="meta">' +
+              (p.specialties || []).slice(0,4).map(function(s){ return '<span class="pill">' + esc(s) + '</span>'; }).join("") +
+              (p.years ? '<span class="pill blue">경력 ' + esc(p.years) + '년</span>' : '') +
+              '<span class="pill gray">' + esc(p.created_at) + ' 접수</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        ((p.photos && p.photos.length) ?
+          '<div class="shots">' + p.photos.map(function(ph, i){
+            return '<div class="s"><img data-full="' + esc(ph.preview || ph.orig) + '" src="' + esc(ph.thumb || ph.preview) + '" alt="" loading="lazy">' +
+                   (i === 0 ? '<span class="n">대표</span>' : '') + '</div>';
+          }).join("") + '</div>' : '') +
+        '<div class="body">' +
+          '<dl class="kv">' +
+            (p.phone ? '<dt>연락처</dt><dd>' + esc(p.phone) + ' <button class="btn-mini" data-copy="' + esc(p.phone) + '" style="border:none;background:none;color:#1e6fd9;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:0 0 0 4px">복사</button></dd>' : '') +
+            (p.licenses ? '<dt>자격·면허</dt><dd>' + esc(p.licenses).replace(/\n/g, "<br>") + '</dd>' : '') +
+            (p.education ? '<dt>학력</dt><dd>' + esc(p.education).replace(/\n/g, "<br>") + '</dd>' : '') +
+            (careers ? '<dt>주요 이력</dt><dd><ul>' + careers + '</ul></dd>' : '') +
+          '</dl>' +
+          (p.intro ? '<div class="intro">' + esc(p.intro) + '</div>' : '') +
+          (p.message ? '<div class="msg"><span class="lbl">환자·보호자분께</span>' + esc(p.message) + '</div>' : '') +
+        '</div>' +
+        '<div class="actions">' +
+          '<button class="pri" data-act="promo">📋 홍보 문구 복사</button>' +
+          ((p.photos && p.photos.length) ? '<button data-act="allphotos">⬇ 사진 원본 저장 (' + p.photos.length + ')</button>' : '') +
+          ((p.photos && p.photos.length > 1) ? '<button data-act="zip">🗂 ZIP으로 받기</button>' : '') +
+          '<button class="danger" data-act="del">삭제</button>' +
+        '</div>';
+      el.querySelectorAll("img[data-full]").forEach(function(img){
+        img.onclick = function(){
+          $("modalImg").src = img.getAttribute("data-full");
+          $("modal").classList.add("on");
+        };
+      });
+      el.querySelectorAll("[data-copy]").forEach(function(b){
+        b.onclick = function(){ copy(b.getAttribute("data-copy"), "연락처를 복사했습니다"); };
+      });
+      el.querySelector('[data-act="promo"]').onclick = function(){ copy(promoText(p), p.name + " 선생님 홍보 문구를 복사했습니다"); };
+      var allBtn = el.querySelector('[data-act="allphotos"]');
+      if (allBtn) allBtn.onclick = function(){
+        var n = 0;
+        p.photos.forEach(function(ph, i){
+          setTimeout(function(){
+            var ext = (ph.orig.split(".").pop() || "jpg").toLowerCase();
+            download(ph.orig, p.name + "_" + p.created_at.slice(0,10).replace(/-/g,"") + "_" + (i+1) + "." + ext);
+          }, i * 420);
+          n++;
+        });
+        toast(p.photos.length + "장을 저장합니다. 브라우저 저장 창이 뜨면 ‘허용’을 눌러 주세요.");
+      };
+      var zipBtn = el.querySelector('[data-act="zip"]');
+      if (zipBtn) zipBtn.onclick = function(){
+        fetch(API + "/api/zip", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Passcode": pass },
+          body: JSON.stringify({ id: p.id })
+        }).then(function(r){ if (!r.ok) throw new Error(); return r.blob(); })
+          .then(function(b){
+            var a = document.createElement("a");
+            a.href = URL.createObjectURL(b); a.download = p.name + "_사진.zip";
+            document.body.appendChild(a); a.click();
+            setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+            toast("ZIP 파일을 저장했습니다");
+          }).catch(function(){ toast("ZIP 저장에 실패했습니다"); });
+      };
+      el.querySelector('[data-act="del"]').onclick = function(){
+        if (!confirm("‘" + p.name + "’ 선생님의 제출 내용과 사진을 모두 지웁니다.\n되돌릴 수 없습니다. 지울까요?")) return;
+        fetch(API + "/api/delete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Passcode": pass },
+          body: JSON.stringify({ id: p.id })
+        }).then(function(r){ return r.json(); })
+          .then(function(j){
+            if (j && j.ok){ data.splice(idx, 1); render(); toast("삭제했습니다"); }
+            else toast("삭제하지 못했습니다");
+          }).catch(function(){ toast("삭제하지 못했습니다"); });
+      };
+      box.appendChild(el);
+    });
+  }
+
+  $("copyAllBtn").onclick = function(){
+    if (!data.length){ toast("복사할 내용이 없습니다"); return; }
+    copy(data.map(promoText).join("\n\n──────────\n\n"), "선생님 " + data.length + "분 홍보 문구를 복사했습니다");
+  };
+
+  function closeModal(){ $("modal").classList.remove("on"); $("modalImg").src = ""; }
+  $("modalX").onclick = closeModal;
+  $("modal").onclick = function(e){ if (e.target === $("modal")) closeModal(); };
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+
+  if (pass) load(true); else $("passInput").focus();
+})();
+</script>
+</body>
+</html>

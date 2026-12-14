@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1b2b">
+<title>선생님 프로필 등록 | 수케어재활센터</title>
+<meta name="description" content="수케어재활센터 선생님 프로필 등록 페이지. 이름·사진·경력·전문 분야·소개를 남겨 주시면 홈페이지와 블로그에 소개됩니다.">
+<meta property="og:title" content="수케어 선생님 프로필 등록">
+<meta property="og:description" content="선생님의 이야기를 들려주세요. 홈페이지·블로그 소개 자료로 정리해 드립니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --navy:#0b1b2b; --navy-soft:#16293c; --blue:#1e6fd9; --blue-soft:#eaf2fd;
+    --green:#13a05a; --green-soft:#e8f7ef; --ink:#101820; --ink-2:#41505f; --ink-3:#7a8896;
+    --line:#e3e8ec; --bg:#f4f6f7; --card:#ffffff; --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+  }
+  a{color:var(--blue)}
+  .wrap{max-width:720px; margin:0 auto; padding:0 18px}
+
+  /* header */
+  header.hero{background:radial-gradient(120% 120% at 100% 0%, #1b3d5f 0%, var(--navy) 58%); color:#fff; padding:26px 0 30px;}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.02em; font-size:15px; opacity:.92}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(19,160,90,.22)}
+  .hero h1{margin:16px 0 8px; font-size:27px; line-height:1.3; letter-spacing:-.03em; font-weight:800}
+  .hero p{margin:0; color:#c8d6e3; font-size:14.5px; line-height:1.6}
+  .hero .purpose{margin-top:16px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14);
+    border-radius:14px; padding:12px 14px; font-size:13.5px; color:#dce7f1}
+  .hero .purpose b{color:#fff}
+
+  /* progress */
+  .progress{display:flex; align-items:center; gap:8px; margin:18px 0 4px; font-size:12.5px; color:var(--ink-3)}
+  .progress .bar{flex:1; height:6px; border-radius:99px; background:#e3e8ec; overflow:hidden}
+  .progress .bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--blue),#57a1ff); transition:width .25s ease}
+
+  /* cards */
+  section.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 18px; margin:14px 0;
+    box-shadow:0 1px 2px rgba(11,27,43,.04), 0 10px 24px -18px rgba(11,27,43,.35)}
+  .sec-head{display:flex; align-items:baseline; gap:9px; margin:0 0 4px}
+  .sec-head .no{font-size:12px; font-weight:800; color:var(--blue); background:var(--blue-soft); border-radius:8px; padding:2px 7px; letter-spacing:.02em}
+  .sec-head h2{font-size:17.5px; margin:0; letter-spacing:-.02em; font-weight:800}
+  .sec-desc{margin:6px 0 16px; font-size:13px; color:var(--ink-3); line-height:1.55}
+
+  label.f{display:block; margin:16px 0 0}
+  label.f:first-of-type{margin-top:0}
+  .flabel{display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--ink-2); margin-bottom:7px}
+  .req{color:#e0503b; font-size:11px; font-weight:800; background:#fdeceb; border-radius:6px; padding:1px 5px}
+  .opt{color:#8b98a5; font-size:11px; font-weight:700; background:#f1f4f6; border-radius:6px; padding:1px 5px}
+  input[type=text],input[type=tel],input[type=number],textarea,select{
+    width:100%; font:inherit; font-size:16px; color:var(--ink); background:#fbfcfc; border:1.5px solid var(--line);
+    border-radius:13px; padding:13px 14px; transition:border-color .15s, background .15s, box-shadow .15s;
+  }
+  input::placeholder,textarea::placeholder{color:#a9b5c0; font-size:15px}
+  input:focus,textarea:focus,select:focus{outline:none; border-color:var(--blue); background:#fff; box-shadow:0 0 0 4px rgba(30,111,217,.1)}
+  textarea{resize:vertical; min-height:96px; line-height:1.6}
+  .hint{margin-top:6px; font-size:12px; color:var(--ink-3)}
+  .counter{float:right; font-size:11.5px; color:#a2aeba; font-weight:600; margin-top:4px}
+
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  @media (max-width:420px){ .row2{grid-template-columns:1fr} }
+
+  /* photo */
+  .photobtns{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .pbtn{display:flex; align-items:center; justify-content:center; gap:8px; height:52px; border-radius:14px; cursor:pointer;
+    border:1.5px dashed #c3cfda; background:#fbfcfc; font-weight:700; font-size:14.5px; color:var(--navy)}
+  .pbtn.primary{border-style:solid; border-color:var(--blue); background:var(--blue-soft); color:#1657ab}
+  .pbtn:active{transform:scale(.985)}
+  .pbtn svg{width:19px;height:19px;flex:none}
+  .thumbs{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px; margin-top:14px}
+  .thumb{position:relative; aspect-ratio:1/1; border-radius:14px; overflow:hidden; background:#eef1f3; border:1px solid var(--line)}
+  .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .thumb .main{position:absolute; left:6px; top:6px; font-size:10.5px; font-weight:800; color:#fff; background:var(--green); border-radius:6px; padding:2px 6px}
+  .thumb .del{position:absolute; right:5px; top:5px; width:24px; height:24px; border-radius:50%; border:none; background:rgba(11,27,43,.72);
+    color:#fff; font-size:14px; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center}
+  .thumb .spin{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.7); font-size:11px; color:var(--ink-2)}
+  .photoerr{color:#d63c26; font-size:12.5px; margin-top:8px; display:none}
+
+  /* careers */
+  .career-row{display:grid; grid-template-columns:1fr; gap:8px; padding:12px; border:1px solid var(--line); border-radius:14px; background:#fbfcfc; margin-bottom:10px; position:relative}
+  .career-row .kill{position:absolute; right:8px; top:8px; border:none; background:transparent; color:#9aa7b3; font-size:18px; cursor:pointer; line-height:1}
+  .career-row input{border-radius:10px; padding:11px 12px; font-size:15px; background:#fff}
+  .addbtn{display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--line); background:#fff; color:var(--navy);
+    border-radius:12px; padding:10px 14px; font-weight:700; font-size:14px; cursor:pointer}
+  .addbtn:active{background:#f4f7f9}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chip{border:1.5px solid var(--line); background:#fff; color:var(--ink-2); border-radius:99px; padding:9px 14px; font-size:14px;
+    font-weight:600; cursor:pointer; transition:all .12s}
+  .chip[aria-pressed=true]{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 6px 14px -8px rgba(11,27,43,.7)}
+  .chip.custom[aria-pressed=true]{background:var(--green); border-color:var(--green)}
+  .addchip{display:flex; gap:8px; margin-top:10px}
+  .addchip input{flex:1; padding:11px 12px; font-size:15px; border-radius:12px}
+  .addchip button{flex:none; border:none; background:var(--navy); color:#fff; border-radius:12px; padding:0 16px; font-weight:700; font-size:14px; cursor:pointer}
+
+  /* consent */
+  .consent{display:flex; gap:10px; align-items:flex-start; background:#f8fafb; border:1px solid var(--line); border-radius:14px; padding:14px}
+  .consent input{width:20px; height:20px; margin:2px 0 0; accent-color:var(--blue); flex:none}
+  .consent span{font-size:13.5px; color:var(--ink-2); line-height:1.55}
+
+  /* sticky submit */
+  .bar{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(10px);
+    border-top:1px solid var(--line); padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .bar .inner{max-width:720px; margin:0 auto; display:flex; align-items:center; gap:12px}
+  .bar .status{font-size:12px; color:var(--ink-3); flex:1; line-height:1.4}
+  .bar .status b{color:var(--ink)}
+  .submit{flex:none; border:none; border-radius:14px; background:var(--blue); color:#fff; font-weight:800; font-size:16px;
+    padding:15px 22px; cursor:pointer; box-shadow:0 10px 22px -12px rgba(30,111,217,.9); min-width:140px}
+  .submit:disabled{background:#b9c6d3; box-shadow:none; cursor:default}
+  .submit:active:not(:disabled){transform:scale(.985)}
+
+  /* toast */
+  .toast{position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:110px; background:var(--navy); color:#fff;
+    padding:12px 18px; border-radius:12px; font-size:14px; opacity:0; pointer-events:none; transition:all .25s; z-index:40; max-width:88vw; text-align:center}
+  .toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* done */
+  .done{max-width:560px; margin:48px auto; text-align:center; padding:0 22px}
+  .done .badge{width:76px; height:76px; border-radius:50%; background:var(--green-soft); display:flex; align-items:center; justify-content:center; margin:0 auto 20px}
+  .done .badge svg{width:38px; height:38px; stroke:var(--green)}
+  .done h2{font-size:23px; margin:0 0 10px; letter-spacing:-.02em}
+  .done p{color:var(--ink-2); font-size:14.5px; margin:0 0 8px}
+  .done .box{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; margin:22px 0; text-align:left; font-size:13.5px; color:var(--ink-2)}
+  .done .box b{color:var(--ink)}
+  .done button{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; color:var(--navy)}
+  .hide{display:none !important}
+  .footer{text-align:center; font-size:12px; color:#9aa7b3; padding:22px 0 10px; line-height:1.7}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> 수케어재활센터</div>
+    <h1>선생님의 이야기를<br>들려주세요</h1>
+    <p>아래 내용은 수케어 홈페이지와 블로그에<br class="pc"> 선생님을 소개하는 자료로 쓰입니다.</p>
+    <div class="purpose">적는 게 어렵지 않게, 칸마다 <b>예시</b>를 넣어 두었습니다. 떠오르는 대로 편하게 적어 주세요. 나중에 다듬는 건 저희가 합니다.</div>
+  </div>
+</header>
+
+<div class="wrap" id="formArea">
+
+  <div class="progress">
+    <span id="pctText">0%</span>
+    <div class="bar"><i id="pctBar"></i></div>
+  </div>
+
+  <!-- 01 -->
+  <section class="card">
+    <div class="sec-head"><span class="no">01</span><h2>기본 정보</h2></div>
+    <p class="sec-desc">홈페이지에 표시될 이름과 역할입니다.</p>
+
+    <label class="f">
+      <span class="flabel">이름 <span class="req">필수</span></span>
+      <input type="text" id="name" maxlength="20" placeholder="예) 김수연" autocomplete="name">
+    </label>
+
+    <label class="f">
+      <span class="flabel">직책 · 역할 <span class="req">필수</span></span>
+      <input type="text" id="role" list="roleList" maxlength="20" placeholder="예) 대표원장 / 팀장 / 선임 작업치료사">
+      <datalist id="roleList">
+        <option value="대표원장"><option value="원장"><option value="팀장"><option value="선임 작업치료사">
+        <option value="작업치료사"><option value="선임 물리치료사"><option value="물리치료사">
+        <option value="전임 작업치료사"><option value="실장"><option value="관리자">
+      </datalist>
+    </label>
+
+    <label class="f">
+      <span class="flabel">연락처 <span class="opt">선택</span></span>
+      <input type="tel" id="phone" maxlength="20" placeholder="예) 010-1234-5678" inputmode="tel">
+      <div class="hint">본인 확인용으로만 쓰고, <b>홈페이지에는 공개하지 않습니다.</b></div>
+    </label>
+  </section>
+
+  <!-- 02 -->
+  <section class="card">
+    <div class="sec-head"><span class="no">02</span><h2>프로필 사진</h2></div>
+    <p class="sec-desc">홈페이지·블로그에 올릴 사진입니다. <b>단정하고 밝은 사진</b>이 가장 잘 어울려요. 여러 장 올리시면 첫 장이 대표 사진이 됩니다.</p>
+
+    <div class="photobtns">
+      <label class="pbtn primary" for="fileAlbum">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg>
+        사진첩에서 고르기
+      </label>
+      <label class="pbtn" for="fileCamera">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.4"/></svg>
+        지금 찍기
+      </label>
+    </div>
+    <input type="file" id="fileAlbum" accept="image/jpeg,image/png,image/webp" multiple class="hide">
+    <input type="file" id="fileCamera" accept="image/jpeg,image/png,image/webp" capture="user" class="hide">
+    <div class="thumbs" id="thumbs"></div>
+    <div class="hint" id="photoHint">JPG·PNG · 최대 6장 · 장당 16MB까지</div>
+    <div class="photoerr" id="photoErr"></div>
+  </section>
+
+  <!-- 03 -->
+  <section class="card">
+    <div class="sec-head"><span class="no">03</span><h2>자격 · 학력 · 경력</h2></div>
+    <p class="sec-desc">선생님을 신뢰하게 만드는 부분입니다. 줄마다 하나씩 적어 주세요.</p>
+
+    <label class="f">
+      <span class="flabel">보유 면허 · 자격증 <span class="opt">선택</span></span>
+      <textarea id="licenses" rows="3" maxlength="600" placeholder="예)&#10;작업치료사 면허 (보건복지부)&#10;감각통합치료사 (SIPT)&#10;보바스 치료 개념 교육 수료"></textarea>
+    </label>
+
+    <label class="f">
+      <span class="flabel">학력 <span class="opt">선택</span></span>
+      <textarea id="education" rows="2" maxlength="600" placeholder="예) 연세대학교 보건대학원 작업치료학 석사&#10;을지대학교 작업치료학과 학사"></textarea>
+    </label>
+
+    <label class="f">
+      <span class="flabel">총 임상 경력 <span class="opt">선택</span></span>
+      <div style="display:flex; align-items:center; gap:10px">
+        <input type="number" id="years" min="0" max="60" placeholder="예) 12" style="max-width:140px" inputmode="numeric">
+        <span style="color:var(--ink-2); font-weight:600">년</span>
+      </div>
+    </label>
+  </section>
+
+  <!-- 04 -->
+  <section class="card">
+    <div class="sec-head"><span class="no">04</span><h2>주요 커리어</h2></div>
+    <p class="sec-desc">근무하신 병원·기관과 하신 일을 적어 주세요. 위에 있는 것이 최근 경력이면 좋습니다.</p>
+    <div id="careers"></div>
+    <button type="button" class="addbtn" id="addCareer">+ 경력 추가</button>
+  </section>
+
+  <!-- 05 -->
+  <section class="card">
+    <div class="sec-head"><span class="no">05</span><h2>전문 분야</h2></div>
+    <p class="sec-desc">잘 보시는 분야를 모두 골라 주세요. 없으면 아래에 직접 적어 주셔도 됩니다.</p>
+    <div class="chips" id="chips"></div>
+    <div class="addchip">
+      <input type="text" id="customSpecialty" maxlength="20" placeholder="직접 입력 (예) 파킨슨 재활">
+      <button type="button" id="addSpecialty">추가</button>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="card">
+    <div class="sec-head"><span class="no">06</span><h2>소개말</h2></div>
+    <p class="sec-desc">가장 중요한 부분입니다. 어렵게 쓰지 않으셔도 됩니다. 하시는 말씀 그대로 적어 주세요.</p>
+
+    <label class="f">
+      <span class="flabel">한 줄 소개 <span class="req">필수</span></span>
+      <input type="text" id="tagline" maxlength="60" placeholder="예) 넘어진 그 순간부터 다시 걷는 날까지, 곁에서 함께 걷는 작업치료사">
+      <span class="counter"><i id="tagCnt">0</i>/60</span>
+    </label>
+
+    <label class="f" style="clear:both">
+      <span class="flabel">상세 소개 · 치료 철학 <span class="req">필수</span></span>
+      <textarea id="intro" rows="6" maxlength="2500" placeholder="예)&#10;뇌졸중 이후 손가락 하나 움직이는 일부터 시작합니다. 환자분이 병원에서 집으로 돌아간 뒤에도 스스로 할 수 있는 일이 늘어나도록, 매주 작은 목표를 함께 세우고 확인합니다.&#10;보호자분께는 집에서 이어서 할 수 있는 운동을 사진으로 정리해 드립니다."></textarea>
+      <div class="hint">어떤 분을 주로 보시는지, 치료할 때 중요하게 생각하시는 것이 무엇인지 적어 주시면 좋습니다.</div>
+    </label>
+
+    <label class="f">
+      <span class="flabel">환자 · 보호자분께 드리는 한마디 <span class="opt">선택</span></span>
+      <textarea id="message" rows="3" maxlength="1000" placeholder="예) 처음 오실 때 걱정 많으실 거예요. 서두르지 않고, 지금 할 수 있는 것부터 같이 해보겠습니다."></textarea>
+    </label>
+  </section>
+
+  <section class="card">
+    <div class="consent">
+      <input type="checkbox" id="consent" checked>
+      <span><b>수케어 홈페이지·블로그·SNS 소개 자료로 활용하는 데 동의합니다.</b><br>
+      프로필 사진과 적어 주신 내용이 홍보 콘텐츠에 실릴 수 있습니다. 연락처는 공개하지 않습니다.</span>
+    </div>
+  </section>
+
+  <div class="footer">수케어재활센터 · 일산동구 중앙로 1080 남정골드프라자 5층 504호<br>문의 031-919-8577</div>
+</div>
+
+<!-- 완료 화면 -->
+<div class="wrap done hide" id="doneArea">
+  <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div>
+  <h2>제출이 완료됐습니다</h2>
+  <p id="doneName">선생님, 감사합니다.</p>
+  <div class="box">
+    <b>이제 어떻게 되나요?</b><br>
+    대표님이 제출 내용을 확인하고, 홈페이지와 블로그에 들어갈 소개 글로 정리합니다.<br>
+    사진이나 내용을 바꾸고 싶으시면 이 링크로 다시 제출하시거나 센터로 말씀해 주세요.
+  </div>
+  <button type="button" onclick="location.reload()">내용 다시 작성하기</button>
+</div>
+
+<div class="bar" id="submitBar">
+  <div class="inner">
+    <div class="status" id="statusText"><b>필수</b> 이름·직책·사진 1장·소개</div>
+    <button class="submit" id="submitBtn" type="button">제출하기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  // 같은 서버에서 열리면 상대경로, GitHub Pages에서 열리면 수케어 서버로 보낸다.
+  var API = (location.hostname.indexOf("sslip.io") >= 0) ? "" : "https://49-247-132-133.sslip.io/teacher";
+  var P = new URLSearchParams(location.search);
+  if (P.get("api")) API = P.get("api").replace(/\/$/,"");
+
+  var SPECIALTIES = ["뇌졸중·신경계 재활","근골격·수술 후 재활","연하·인지 재활","소아·감각통합",
+                     "보행·균형","통증·디스크","척수손상 재활","스포츠 재활","노인·치매 예방","방문재활"];
+  var chosen = [];
+  var photos = [];   // {file, url}
+  var careers = 1;
+
+  var $ = function(id){ return document.getElementById(id); };
+  function toast(msg, ms){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove("on"); }, ms || 2600);
+  }
+
+  /* ---------- 전문 분야 ---------- */
+  var chipsEl = $("chips");
+  function renderChips(){
+    chipsEl.innerHTML = "";
+    SPECIALTIES.forEach(function(name){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = name;
+      b.setAttribute("aria-pressed", chosen.indexOf(name) >= 0 ? "true" : "false");
+      b.onclick = function(){ toggle(name, b); };
+      chipsEl.appendChild(b);
+    });
+    selectedCustom.forEach(function(name){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip custom"; b.textContent = name + " ✕";
+      b.setAttribute("aria-pressed", "true");
+      b.onclick = function(){
+        chosen = chosen.filter(function(x){ return x !== name; });
+        selectedCustom = selectedCustom.filter(function(x){ return x !== name; });
+        renderChips(); update();
+      };
+      chipsEl.appendChild(b);
+    });
+  }
+  var selectedCustom = [];
+  function toggle(name, btn){
+    var i = chosen.indexOf(name);
+    if (i >= 0) chosen.splice(i, 1); else chosen.push(name);
+    btn.setAttribute("aria-pressed", chosen.indexOf(name) >= 0 ? "true" : "false");
+    update();
+  }
+  $("addSpecialty").onclick = addCustom;
+  $("customSpecialty").addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); addCustom(); } });
+  function addCustom(){
+    var v = $("customSpecialty").value.trim();
+    if (!v) return;
+    if (chosen.indexOf(v) < 0){
+      chosen.push(v);
+      if (SPECIALTIES.indexOf(v) < 0) selectedCustom.push(v);
+    }
+    $("customSpecialty").value = "";
+    renderChips(); update();
+  }
+
+  /* ---------- 사진 ---------- */
+  var MAX = 6, MAXSIZE = 16 * 1024 * 1024;
+  function addFiles(list){
+    var err = $("photoErr"); err.style.display = "none";
+    var files = Array.prototype.slice.call(list);
+    for (var i = 0; i < files.length; i++){
+      var f = files[i];
+      if (photos.length >= MAX){ toast("사진은 " + MAX + "장까지 올릴 수 있어요"); break; }
+      if (!/^image\//.test(f.type)){ err.textContent = "사진 파일(JPG·PNG)만 올릴 수 있어요."; err.style.display = "block"; continue; }
+      if (f.size > MAXSIZE){ err.textContent = "‘" + f.name + "’ 파일이 16MB를 넘습니다. 다른 사진을 골라 주세요."; err.style.display = "block"; continue; }
+      photos.push({ file: f, url: URL.createObjectURL(f) });
+    }
+    renderPhotos(); update();
+  }
+  function renderPhotos(){
+    var t = $("thumbs"); t.innerHTML = "";
+    photos.forEach(function(p, i){
+      var d = document.createElement("div"); d.className = "thumb";
+      var img = document.createElement("img"); img.src = p.url; img.alt = ""; img.loading = "lazy";
+      d.appendChild(img);
+      if (i === 0){ var m = document.createElement("span"); m.className = "main"; m.textContent = "대표"; d.appendChild(m); }
+      var del = document.createElement("button"); del.type = "button"; del.className = "del"; del.textContent = "✕"; del.setAttribute("aria-label","삭제");
+      del.onclick = function(ev){ ev.preventDefault(); URL.revokeObjectURL(p.url); photos.splice(i,1); renderPhotos(); update(); };
+      d.appendChild(del);
+      t.appendChild(d);
+    });
+    $("photoHint").textContent = photos.length
+      ? "사진 " + photos.length + "장 · 첫 장이 대표 사진입니다" + (photos.length < MAX ? " · " + (MAX - photos.length) + "장 더 올릴 수 있어요" : "")
+      : "JPG·PNG · 최대 6장 · 장당 16MB까지";
+  }
+  $("fileAlbum").addEventListener("change", function(e){ addFiles(e.target.files); e.target.value = ""; });
+  $("fileCamera").addEventListener("change", function(e){ addFiles(e.target.files); e.target.value = ""; });
+
+  /* ---------- 경력 ---------- */
+  function renderCareers(){
+    var box = $("careers"); box.innerHTML = "";
+    for (var i = 0; i < careers; i++){
+      (function(i){
+        var row = document.createElement("div"); row.className = "career-row";
+        var k = document.createElement("button"); k.type = "button"; k.className = "kill"; k.textContent = "✕"; k.title = "삭제";
+        k.onclick = function(){
+          if (careers <= 1){ /* 최소 1칸 유지 */ }
+          careers = Math.max(1, careers - 1); renderCareers();
+        };
+        row.appendChild(k);
+        var org = document.createElement("input"); org.type = "text"; org.className = "c-org"; org.maxLength = 80;
+        org.placeholder = "근무 병원·기관  예) 분당서울대병원 재활의학과";
+        var det = document.createElement("input"); det.type = "text"; det.className = "c-detail"; det.maxLength = 120;
+        det.placeholder = "기간·직무  예) 2014~2019 · 입원 환자 작업치료";
+        row.appendChild(org); row.appendChild(det); box.appendChild(row);
+      })(i);
+    }
+  }
+  $("addCareer").onclick = function(){ if (careers >= 10){ toast("경력은 10개까지 넣을 수 있어요"); return; } careers++; renderCareers(); };
+
+  function collectCareers(){
+    var out = [], rows = document.querySelectorAll("#careers .career-row");
+    rows.forEach(function(r){
+      var org = r.querySelector(".c-org").value.trim();
+      var det = r.querySelector(".c-detail").value.trim();
+      if (org || det) out.push({ org: org, detail: det });
+    });
+    return out;
+  }
+
+  /* ---------- 진행률 ---------- */
+  function filled(id){ var el = $(id); return el && el.value.trim().length > 0; }
+  function update(){
+    var checks = [
+      filled("name"), filled("role"), photos.length > 0, filled("tagline"), filled("intro"),
+      filled("licenses"), filled("education"), filled("years") || collectCareers().length > 0,
+      chosen.length > 0
+    ];
+    var done = checks.filter(Boolean).length;
+    var pct = Math.round(done / checks.length * 100);
+    $("pctBar").style.width = pct + "%";
+    $("pctText").textContent = pct + "%";
+    var missing = [];
+    if (!filled("name")) missing.push("이름");
+    if (!filled("role")) missing.push("직책");
+    if (!photos.length) missing.push("사진 1장");
+    if (!filled("tagline")) missing.push("한 줄 소개");
+    if (!filled("intro")) missing.push("상세 소개");
+    $("statusText").innerHTML = missing.length
+      ? "<b>필수</b> " + missing.join("·")
+      : "필수 항목이 모두 채워졌습니다 👍";
+  }
+
+  /* ---------- 제출 ---------- */
+  var submitting = false;
+  $("submitBtn").onclick = function(){
+    if (submitting) return;
+    if (!filled("name")) { toast("이름을 입력해 주세요"); $("name").focus(); return; }
+    if (!filled("role")) { toast("직책·역할을 입력해 주세요"); $("role").focus(); return; }
+    if (!photos.length) { toast("프로필 사진을 1장 이상 올려 주세요"); $("photoAlbum"); return; }
+    if (!filled("tagline")) { toast("한 줄 소개를 적어 주세요"); $("tagline").focus(); return; }
+    if (!filled("intro")) { toast("상세 소개를 적어 주세요"); $("intro").focus(); return; }
+    if (!$("consent").checked) { toast("홍보 활용 동의에 체크해 주세요"); return; }
+
+    var fd = new FormData();
+    fd.append("name", $("name").value.trim());
+    fd.append("role", $("role").value.trim());
+    fd.append("phone", $("phone").value.trim());
+    fd.append("years", $("years").value.trim());
+    fd.append("licenses", $("licenses").value);
+    fd.append("education", $("education").value);
+    fd.append("careers", JSON.stringify(collectCareers()));
+    fd.append("specialties", JSON.stringify(chosen));
+    fd.append("tagline", $("tagline").value.trim());
+    fd.append("intro", $("intro").value);
+    fd.append("message", $("message").value);
+    fd.append("consent", "1");
+    fd.append("source", "web");
+    fd.append("honeypot", "");
+    photos.forEach(function(p, i){ fd.append("photos", p.file, p.file.name || ("photo-" + (i+1) + ".jpg")); });
+
+    submitting = true;
+    var btn = $("submitBtn"); btn.disabled = true; btn.textContent = "올리는 중… 0%";
+    $("statusText").innerHTML = "사진을 올리고 있습니다. 잠시만 기다려 주세요.";
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", API + "/api/submit", true);
+    xhr.upload.onprogress = function(e){
+      if (e.lengthComputable){
+        var p = Math.round(e.loaded / e.total * 100);
+        btn.textContent = "올리는 중… " + p + "%";
+      }
+    };
+    xhr.onload = function(){
+      submitting = false;
+      var res = null;
+      try { res = JSON.parse(xhr.responseText); } catch (e) {}
+      if (xhr.status === 200 && res && res.ok){
+        $("formArea").classList.add("hide");
+        $("submitBar").classList.add("hide");
+        $("doneName").textContent = res.name + " 선생님, 감사합니다.";
+        $("doneArea").classList.remove("hide");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      btn.disabled = false; btn.textContent = "제출하기";
+      update();
+      toast((res && res.error) ? res.error : "제출에 실패했습니다. 잠시 후 다시 시도해 주세요.", 4200);
+    };
+    xhr.onerror = function(){
+      submitting = false;
+      btn.disabled = false; btn.textContent = "제출하기"; update();
+      toast("인터넷 연결을 확인하고 다시 시도해 주세요.", 4200);
+    };
+    xhr.send(fd);
+  };
+
+  /* ---------- init ---------- */
+  renderChips(); renderCareers(); renderPhotos(); update();
+  ["name","role","tagline","intro","licenses","education","years","phone"].forEach(function(id){
+    $(id).addEventListener("input", update);
+  });
+  $("tagline").addEventListener("input", function(){ $("tagCnt").textContent = this.value.length; });
+})();
+</script>
+</body>
+</html>
