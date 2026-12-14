@@ -312,7 +312,6 @@
                      "보행·균형","통증·디스크","척수손상 재활","스포츠 재활","노인·치매 예방","방문재활"];
   var chosen = [];
   var photos = [];   // {file, url}
-  var careers = 1;
 
   var $ = function(id){ return document.getElementById(id); };
   function toast(msg, ms){
@@ -397,26 +396,27 @@
   $("fileCamera").addEventListener("change", function(e){ addFiles(e.target.files); e.target.value = ""; });
 
   /* ---------- 경력 ---------- */
-  function renderCareers(){
-    var box = $("careers"); box.innerHTML = "";
-    for (var i = 0; i < careers; i++){
-      (function(i){
-        var row = document.createElement("div"); row.className = "career-row";
-        var k = document.createElement("button"); k.type = "button"; k.className = "kill"; k.textContent = "✕"; k.title = "삭제";
-        k.onclick = function(){
-          if (careers <= 1){ /* 최소 1칸 유지 */ }
-          careers = Math.max(1, careers - 1); renderCareers();
-        };
-        row.appendChild(k);
-        var org = document.createElement("input"); org.type = "text"; org.className = "c-org"; org.maxLength = 80;
-        org.placeholder = "근무 병원·기관  예) 분당서울대병원 재활의학과";
-        var det = document.createElement("input"); det.type = "text"; det.className = "c-detail"; det.maxLength = 120;
-        det.placeholder = "기간·직무  예) 2014~2019 · 입원 환자 작업치료";
-        row.appendChild(org); row.appendChild(det); box.appendChild(row);
-      })(i);
-    }
+  function addCareerRow(orgVal, detVal){
+    var box = $("careers");
+    if (box.children.length >= 10){ toast("경력은 10개까지 넣을 수 있어요"); return; }
+    var row = document.createElement("div"); row.className = "career-row";
+    var k = document.createElement("button"); k.type = "button"; k.className = "kill"; k.textContent = "✕"; k.title = "이 칸 삭제";
+    k.onclick = function(){
+      row.remove();
+      if (!box.children.length) addCareerRow();
+      update();
+    };
+    var org = document.createElement("input"); org.type = "text"; org.className = "c-org"; org.maxLength = 80;
+    org.placeholder = "근무 병원·기관  예) 분당서울대병원 재활의학과";
+    if (orgVal) org.value = orgVal;
+    var det = document.createElement("input"); det.type = "text"; det.className = "c-detail"; det.maxLength = 120;
+    det.placeholder = "기간·직무  예) 2014~2019 · 입원 환자 작업치료";
+    if (detVal) det.value = detVal;
+    org.addEventListener("input", update);
+    det.addEventListener("input", update);
+    row.appendChild(k); row.appendChild(org); row.appendChild(det); box.appendChild(row);
   }
-  $("addCareer").onclick = function(){ if (careers >= 10){ toast("경력은 10개까지 넣을 수 있어요"); return; } careers++; renderCareers(); };
+  $("addCareer").onclick = function(){ addCareerRow(); };
 
   function collectCareers(){
     var out = [], rows = document.querySelectorAll("#careers .career-row");
@@ -516,7 +516,7 @@
   };
 
   /* ---------- init ---------- */
-  renderChips(); renderCareers(); renderPhotos(); update();
+  renderChips(); addCareerRow(); renderPhotos(); update();
   ["name","role","tagline","intro","licenses","education","years","phone"].forEach(function(id){
     $(id).addEventListener("input", update);
   });
