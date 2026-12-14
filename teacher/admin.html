@@ -148,7 +148,7 @@
 <script>
 (function(){
   "use strict";
-  var API = (location.hostname.indexOf("sslip.io") >= 0) ? "" : "https://49-247-132-133.sslip.io/teacher";
+  var API = (location.hostname.indexOf("sslip.io") >= 0) ? "/teacher" : "https://49-247-132-133.sslip.io/teacher";
   var P = new URLSearchParams(location.search);
   if (P.get("api")) API = P.get("api").replace(/\/$/,"");
 
