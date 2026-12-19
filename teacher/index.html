@@ -2,6 +2,17 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  if (/KAKAOTALK/i.test(ua)) {
+    try { document.documentElement.className += " kakao-inapp"; } catch (e) {}
+    try {
+      location.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+    } catch (e) {}
+  }
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1b2b">
 <title>선생님 프로필 등록 | 수케어재활센터</title>
@@ -132,9 +143,27 @@
   .done button{border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; color:var(--navy)}
   .hide{display:none !important}
   .footer{text-align:center; font-size:12px; color:#9aa7b3; padding:22px 0 10px; line-height:1.7}
+
+  /* kakao in-app notice (only inside KakaoTalk) */
+  .kakaobar{display:none; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; text-align:center;
+    background:#fee500; color:#3c1e1e; font-size:13px; font-weight:600; line-height:1.45;
+    padding:10px 14px; padding-top:calc(10px + env(safe-area-inset-top))}
+  .kakaobar a{color:#3c1e1e; font-weight:800; text-decoration:underline; text-underline-offset:2px; white-space:nowrap}
+  html.kakao-inapp .kakaobar{display:flex}
 </style>
 </head>
 <body>
+
+<div class="kakaobar" id="kakaoBar" role="note">카카오톡 안에서 오류가 날 수 있어요. <a id="kakaoExternalLink" href="#">기본 브라우저로 열기</a></div>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  if (/KAKAOTALK/i.test(ua)) {
+    var a = document.getElementById("kakaoExternalLink");
+    if (a) a.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+  }
+})();
+</script>
 
 <header class="hero">
   <div class="wrap">
@@ -453,6 +482,67 @@
 
   /* ---------- 제출 ---------- */
   var submitting = false;
+
+  /* 큰 사진은 캔버스로 경량화(최대 변 2400px JPEG 0.90). 실패·커짐·디코딩 불가(HEIC 등)는 원본 그대로. */
+  var SHRINK_SIZE = 4 * 1024 * 1024;
+  var SHRINK_EDGE = 2400;
+  function shrinkPhoto(file){
+    return new Promise(function(resolve){
+      var settled = false, objUrl = "";
+      function done(f){
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        if (objUrl){ try { URL.revokeObjectURL(objUrl); } catch (e) {} }
+        resolve(f || file);
+      }
+      var timer = setTimeout(function(){ done(file); }, 12000);
+      try {
+        var type = (file.type || "").toLowerCase();
+        var jp = (type === "image/jpeg" || type === "image/png");
+        if (!jp && !(file.size > SHRINK_SIZE && /^image\//.test(type))) return done(file);
+        objUrl = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function(){
+          try {
+            var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+            if (!w || !h) return done(file);
+            if (file.size <= SHRINK_SIZE && w <= SHRINK_EDGE && h <= SHRINK_EDGE) return done(file);
+            var scale = Math.min(1, SHRINK_EDGE / Math.max(w, h));
+            var nw = Math.max(1, Math.round(w * scale)), nh = Math.max(1, Math.round(h * scale));
+            var c = document.createElement("canvas"); c.width = nw; c.height = nh;
+            var ctx = c.getContext && c.getContext("2d");
+            if (!ctx) return done(file);
+            ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, nw, nh);
+            ctx.drawImage(img, 0, 0, nw, nh);
+            c.toBlob(function(blob){
+              if (!blob || blob.size >= file.size) return done(file);
+              try {
+                var name = (file.name || "photo").replace(/\.[^.]+$/, "") + ".jpg";
+                done(new File([blob], name, { type: "image/jpeg", lastModified: Date.now() }));
+              } catch (e) { done(file); }
+            }, "image/jpeg", 0.90);
+          } catch (e) { done(file); }
+        };
+        img.onerror = function(){ done(file); };
+        img.src = objUrl;
+      } catch (e) { done(file); }
+    });
+  }
+
+  function preparePhotos(){
+    var originals = photos.map(function(p){ return p.file; });
+    if (typeof Promise === "undefined") return null;
+    // 한 장씩 순서대로 처리해 모바일 메모리 사용을 줄인다.
+    return originals.reduce(function(chain, f){
+      return chain.then(function(list){
+        var p;
+        try { p = shrinkPhoto(f); } catch (e) { list.push(f); return list; }
+        return p.then(function(out){ list.push(out); return list; }, function(){ list.push(f); return list; });
+      });
+    }, Promise.resolve([]));
+  }
+
   $("submitBtn").onclick = function(){
     if (submitting) return;
     if (!filled("name")) { toast("이름을 입력해 주세요"); $("name").focus(); return; }
@@ -462,6 +552,18 @@
     if (!filled("intro")) { toast("상세 소개를 적어 주세요"); $("intro").focus(); return; }
     if (!$("consent").checked) { toast("홍보 활용 동의에 체크해 주세요"); return; }
 
+    submitting = true;
+    var btn = $("submitBtn"); btn.disabled = true; btn.textContent = "사진 준비 중…";
+    $("statusText").innerHTML = "사진을 준비하고 있습니다. 잠시만 기다려 주세요.";
+
+    var originals = photos.map(function(p){ return p.file; });
+    var pending = preparePhotos();
+    if (!pending){ sendSubmit(originals); return; }
+    pending.then(function(files){ sendSubmit(files); }, function(){ sendSubmit(originals); });
+  };
+
+  function sendSubmit(files){
+    var btn = $("submitBtn");
     var fd = new FormData();
     fd.append("name", $("name").value.trim());
     fd.append("role", $("role").value.trim());
@@ -477,21 +579,38 @@
     fd.append("consent", "1");
     fd.append("source", "web");
     fd.append("honeypot", "");
-    photos.forEach(function(p, i){ fd.append("photos", p.file, p.file.name || ("photo-" + (i+1) + ".jpg")); });
+    photos.forEach(function(p, i){
+      var f = (files && files[i]) || p.file;
+      fd.append("photos", f, f.name || ("photo-" + (i+1) + ".jpg"));
+    });
 
-    submitting = true;
-    var btn = $("submitBtn"); btn.disabled = true; btn.textContent = "올리는 중… 0%";
+    btn.disabled = true; btn.textContent = "올리는 중… 0%";
     $("statusText").innerHTML = "사진을 올리고 있습니다. 잠시만 기다려 주세요.";
 
     var xhr = new XMLHttpRequest();
+    var finished = false;
+    function fail(msg){
+      if (finished) return;
+      finished = true;
+      submitting = false;
+      btn.disabled = false; btn.textContent = "제출하기";
+      update();
+      toast(msg, 4500);
+    }
     xhr.open("POST", API + "/api/submit", true);
+    xhr.timeout = 120000;
     xhr.upload.onprogress = function(e){
       if (e.lengthComputable){
         var p = Math.round(e.loaded / e.total * 100);
         btn.textContent = "올리는 중… " + p + "%";
       }
     };
+    xhr.upload.onerror = function(){
+      fail("전송이 중단되었습니다. 기본 브라우저(크롬·사파리)로 열어 다시 시도해 주세요.");
+    };
     xhr.onload = function(){
+      if (finished) return;
+      finished = true;
       submitting = false;
       var res = null;
       try { res = JSON.parse(xhr.responseText); } catch (e) {}
@@ -505,15 +624,22 @@
       }
       btn.disabled = false; btn.textContent = "제출하기";
       update();
-      toast((res && res.error) ? res.error : "제출에 실패했습니다. 잠시 후 다시 시도해 주세요.", 4200);
+      toast((res && res.error)
+        ? (res.error + " (HTTP " + xhr.status + ")")
+        : ("제출에 실패했습니다 (HTTP " + xhr.status + "). 기본 브라우저로 열어 다시 시도해 주세요."), 4500);
     };
     xhr.onerror = function(){
-      submitting = false;
-      btn.disabled = false; btn.textContent = "제출하기"; update();
-      toast("인터넷 연결을 확인하고 다시 시도해 주세요.", 4200);
+      fail("전송이 중단되었습니다. 기본 브라우저(크롬·사파리)로 열어 다시 시도해 주세요.");
     };
-    xhr.send(fd);
-  };
+    xhr.ontimeout = function(){
+      fail("업로드 시간이 너무 오래 걸려 중단되었습니다. 기본 브라우저(크롬·사파리)로 열어 다시 시도해 주세요.");
+    };
+    xhr.onabort = function(){
+      fail("전송이 중단되었습니다. 기본 브라우저(크롬·사파리)로 열어 다시 시도해 주세요.");
+    };
+    try { xhr.send(fd); }
+    catch (e) { fail("전송에 실패했습니다. 기본 브라우저(크롬·사파리)로 열어 다시 시도해 주세요."); }
+  }
 
   /* ---------- init ---------- */
   renderChips(); addCareerRow(); renderPhotos(); update();
