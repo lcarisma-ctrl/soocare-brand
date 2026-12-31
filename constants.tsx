@@ -24,7 +24,7 @@ export const INSTITUTION_INFO = {
   engName: 'SuCare Rehabilitation Center',
   tagline: '퇴원 후 멈춘 회복을, 다시 걷는 일상으로',
   patentNumber: '제10-2490501호',
-  patentTitle: '장애인 재활지원 시스템 및 그 동작 방법',
+  patentTitle: '장애인 재활 지원 시스템 및 그 운용 방법',
   patentAgency: '대한민국 특허청',
   tel: '031-919-8577',
   telHref: 'tel:031-919-8577',
@@ -60,7 +60,7 @@ export const PILLARS = [
   },
   {
     title: '국가 특허 재활 알고리즘',
-    body: '특허 제10-2490501호 「장애인 재활지원 시스템」을 근거로 목표와 단계를 정합니다.',
+    body: '특허 제10-2490501호 「장애인 재활 지원 시스템」을 근거로 목표와 단계를 정합니다.',
   },
   {
     title: '매주 수치로 확인',
@@ -134,6 +134,11 @@ export const STAFF: StaffMember[] = [
     role: '대표 치료사',
     roleNote: '수케어재활센터 대표',
     tagline: '재활은 시간이 아니라, 설계입니다.',
+    careerSummary: [
+      '보바스기념병원 · 분당서울대병원',
+      '지식경제부 연구팀 · 대학 및 병원 외래강사',
+      'KBS·YTN 방송 다수 출연 · 수케어재활센터 대표',
+    ],
     specialties: ['뇌신경 재활', '일상생활 동작(ADL)', '보행·균형'],
     careers: [
       { org: '보바스기념병원' },
@@ -160,6 +165,11 @@ export const STAFF: StaffMember[] = [
     role: '치료사',
     years: '임상 17년',
     tagline: '어렵게 뗀 한걸음도 소중히 하겠습니다.',
+    careerSummary: [
+      '수케어재활센터 2018~현재',
+      '미소아침병원 2013~2018',
+      '유라의료재단 온누리병원 2010~2013',
+    ],
     specialties: ['뇌졸중·신경계 재활', '척수손상 재활', '보행·균형'],
     careers: [
       { org: '수케어재활센터', period: '2018~현재' },
@@ -185,6 +195,7 @@ export const STAFF: StaffMember[] = [
     role: '치료사',
     years: '임상 12년',
     tagline: '어제보다 나은 하루를 선물해드리겠습니다.',
+    careerSummary: ['일산현대요양병원 2014~2023 · 입원환자 재활'],
     specialties: ['뇌졸중·신경계 재활', '연하·인지 재활', '노인·치매 예방'],
     careers: [{ org: '일산현대요양병원', period: '2014~2023', role: '입원환자 재활' }],
     credentials: [
@@ -210,6 +221,10 @@ export const STAFF: StaffMember[] = [
     role: '치료사',
     years: '임상 10년',
     tagline: '재활이 실제 생활 속 자립으로 이어지도록 곁에서 함께하겠습니다.',
+    careerSummary: [
+      '성북참요양병원 · 뉴고려종합병원',
+      '박재현재활센터 · 수케어재활센터',
+    ],
     specialties: ['연하·인지 재활', '일상동작 훈련', '보행·균형'],
     careers: [
       { org: '성북참요양병원' },
@@ -234,6 +249,10 @@ export const STAFF: StaffMember[] = [
     role: '치료사',
     years: '임상 7년',
     tagline: '고통을 이겨내는 치료사',
+    careerSummary: [
+      '서울숭인병원 교육팀장',
+      '연세마두병원 교육팀장',
+    ],
     specialties: ['통증·디스크', '척수손상 재활', '뇌졸중·신경계 재활'],
     careers: [
       { org: '서울숭인병원', role: '교육팀장' },
@@ -261,6 +280,7 @@ export const STAFF: StaffMember[] = [
     role: '치료사',
     years: '임상 10년',
     tagline: '같이 하면 더 쉽고, 더 빠르게 회복에 가까워집니다.',
+    careerSummary: ['보바스기념병원 2017~2025 · 신경계 재활'],
     specialties: ['뇌졸중·신경계 재활', '근골격·수술 후 재활', '보행·균형'],
     careers: [{ org: '보바스기념병원', period: '2017~2025', role: '신경계 재활' }],
     credentials: [

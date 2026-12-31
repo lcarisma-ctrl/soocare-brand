@@ -30,6 +30,8 @@ export interface StaffMember {
   roleNote?: string;
   years?: string;
   tagline: string;
+  /** 카드 본문에 항상 노출하는 대표 경력 요약 2~3줄 */
+  careerSummary: string[];
   specialties: string[];
   careers: StaffCareer[];
   credentials: string[];

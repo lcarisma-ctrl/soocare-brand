@@ -59,6 +59,15 @@ const Staff: React.FC = () => {
                 </p>
                 <p className="s-person__tagline">“{person.tagline}”</p>
 
+                <div className="s-person__career">
+                  <span className="s-person__career-label">경력</span>
+                  <ul aria-label={`${person.name} 대표 경력`}>
+                    {person.careerSummary.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+
                 <ul className="s-person__chips" aria-label="전문 분야">
                   {person.specialties.slice(0, 3).map((item) => (
                     <li key={item}>{item}</li>
@@ -69,7 +78,7 @@ const Staff: React.FC = () => {
                   <summary aria-label={`${person.name} ${person.role} 약력 보기`}>약력 보기</summary>
                   <dl>
                     <div>
-                      <dt>경력</dt>
+                      <dt>전체 경력</dt>
                       <dd>
                         <ul>
                           {person.careers.map((career) => (
