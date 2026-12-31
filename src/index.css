@@ -955,51 +955,224 @@
   color: var(--ink-2);
 }
 
-/* 치료진 */
+/* ============ 치료사 소개 (THERAPISTS) ============ */
+.s-staff-section .s-head {
+  max-width: 720px;
+}
+
 .s-staff {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 44px;
+  gap: 32px;
+  margin-top: 48px;
 }
 
 .s-person {
-  padding: 24px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  background: #f5f2eb;
+  border: 1px solid #dcd6c8;
+  border-radius: 2px;
+  overflow: hidden;
 }
 
-.s-person__initial {
-  width: 46px;
-  height: 46px;
+.s-person__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #0b2239;
+  overflow: hidden;
+}
+
+.s-person__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+
+.s-person__media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #b08a52;
+}
+
+.s-person__monogram {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b2239;
+}
+
+.s-person__monogram span {
+  width: 48%;
+  aspect-ratio: 1;
+  border: 1px solid #b08a52;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--navy);
-  color: #fff;
-  font-size: 17px;
-  font-weight: 700;
+  color: #b08a52;
+  font-size: 72px;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  line-height: 1;
+  padding-bottom: 4px;
+}
+
+.s-person__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 20px;
+}
+
+.s-person__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7e5f2c;
+  font-variant-numeric: tabular-nums;
+}
+
+.s-person__years {
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .s-person h3 {
-  margin-top: 14px;
-  font-size: 18px;
+  margin-top: 10px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #16181d;
 }
 
 .s-person__role {
-  margin-top: 4px;
+  margin-top: 2px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--brand-deep);
+  letter-spacing: 0.01em;
+  color: #5c6676;
 }
 
-.s-person p {
-  margin-top: 10px;
+.s-person__tagline {
+  margin-top: 14px;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: #16181d;
+  word-break: keep-all;
+}
+
+.s-person__chips {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.s-person__chips li {
+  padding: 5px 10px;
+  border: 1px solid #dcd6c8;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #33414f;
+}
+
+.s-person__more {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.s-person__more summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-top: 1px solid #dcd6c8;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--navy);
+}
+
+.s-person__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.s-person__more summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: #7e5f2c;
+}
+
+.s-person__more[open] summary::after {
+  content: "–";
+}
+
+.s-person__more summary:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.s-person__more dl {
+  margin: 2px 0 0;
+  display: grid;
+  gap: 14px;
+  padding-bottom: 6px;
+}
+
+.s-person__more dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #7e5f2c;
+}
+
+.s-person__more dd {
+  margin: 4px 0 0;
   font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink-3);
+  line-height: 1.68;
+  color: #16181d;
+  word-break: keep-all;
+}
+
+.s-person__more ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.s-person__meta {
+  color: #5c6676;
+}
+
+.s-staff__cta {
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 /* 특허 밴드 */
@@ -1491,6 +1664,10 @@
   .s-header__cta {
     display: none;
   }
+  .s-staff {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1640,26 +1817,23 @@
   }
 
   .s-person {
-    padding: 20px;
-    display: grid;
-    grid-template-columns: 46px 1fr;
-    column-gap: 14px;
-    align-items: center;
+    border-radius: 2px;
   }
 
-  .s-person__initial {
-    grid-row: span 2;
+  .s-person__body {
+    padding: 20px 20px 18px;
   }
 
   .s-person h3 {
-    margin-top: 0;
+    font-size: 22px;
   }
 
-  .s-person p {
-    grid-column: 1 / -1;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
+  .s-staff__cta {
+    margin-top: 28px;
+  }
+
+  .s-staff__cta .s-btn {
+    flex: 1;
   }
 
   .s-patent h2 {
