@@ -199,7 +199,7 @@ export const STAFF: StaffMember[] = [
     specialties: ['뇌졸중·신경계 재활', '연하·인지 재활', '노인·치매 예방'],
     careers: [{ org: '일산현대요양병원', period: '2014~2023', role: '입원환자 재활' }],
     credentials: [
-      '호원대학교 작업치료학과 학사',
+      '호원대학교 학사',
       '보건복지부 면허',
       '신경인지재활(기본과정)',
       'Dysphagia basic & advanced',
@@ -259,7 +259,7 @@ export const STAFF: StaffMember[] = [
       { org: '연세마두병원', role: '교육팀장' },
     ],
     credentials: [
-      '연세대학교 보건과학대학 작업치료학과',
+      '연세대학교 보건과학대학',
       '보건복지부 면허',
       '중추신경재활(Bobath, KPIMT)',
       '척수손상재활(C&T level)',
@@ -284,7 +284,7 @@ export const STAFF: StaffMember[] = [
     specialties: ['뇌졸중·신경계 재활', '근골격·수술 후 재활', '보행·균형'],
     careers: [{ org: '보바스기념병원', period: '2017~2025', role: '신경계 재활' }],
     credentials: [
-      '한서대학교 작업치료학과 학사',
+      '한서대학교 학사',
       '보건복지부 면허',
       'IBITA 공인 Bobath 전문교육과정 수료',
       '2급 생활스포츠지도자',
